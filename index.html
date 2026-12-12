@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكة – رفيق الحاج والمعتمر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#17171a;--mute:#6b6a66;--line:#e4e0d6;--gold:#b8862f;--gold-ink:#7a5614;--hero:#17171a;--hero-ink:#f3e9d2;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--surface:#1b1b1f;--ink:#f1efe9;--mute:#9a988f;--line:#2e2e33;--gold:#d4a850;--gold-ink:#e6c37a;--hero:#222226;--hero-ink:#f3e9d2;--red:#f2867f}}
+:root[data-theme="dark"]{--bg:#101012;--surface:#1b1b1f;--ink:#f1efe9;--mute:#9a988f;--line:#2e2e33;--gold:#d4a850;--gold-ink:#e6c37a;--hero:#222226;--hero-ink:#f3e9d2;--red:#f2867f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.6;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:14px 16px 48px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:20px;margin:0;font-weight:800}
+.back{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:20px;margin-bottom:16px}
+.hero small{opacity:.75}
+.hero .big{font-size:30px;font-weight:800;margin:2px 0}
+.hero .cd{font-size:44px;font-weight:800;color:var(--gold);letter-spacing:1px;direction:ltr;text-align:right;line-height:1.1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:17px}.tile span{font-size:13px;color:var(--mute)}
+.tile.em{border-color:var(--red)}
+.tile.em b{color:var(--red)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;text-align:center}
+.btn.gold{background:var(--gold);color:#17171a}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.full{display:block;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.times{display:grid;gap:6px}
+.t{display:flex;justify-content:space-between;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.t.next{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface));font-weight:800}
+.t em{font-style:normal;direction:ltr}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sos a{background:var(--red);color:#fff;border-radius:12px;padding:10px 4px;text-align:center;font-weight:800;font-size:13px}
+.sos a b{display:block;font-size:22px}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+.promo{border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
+.promo b{color:var(--gold-ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ===== إعدادات الأرباح: حط روابط الأفلييت الخاصة بيك هنا =====
+const AFF={booking:"",flights:"",shop:""}; // مثال: booking:"&aid=123456"
+const MAP=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const LAT=21.4225,LNG=39.8262,TZ=3;
+
+// ===== حساب مواعيد الصلاة (أم القرى تقريباً) =====
+const R=Math.PI/180;
+function prayer(y,m,d){
+  const jd=Date.UTC(y,m,d,12)/864e5+2440587.5,D=jd-2451545;
+  const g=(357.529+.98560028*D)*R,q=280.459+.98564736*D;
+  const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*D)*R;
+  let ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;ra=(ra+24)%24;
+  const eqt=q/15%24-ra,dec=Math.asin(Math.sin(e)*Math.sin(L)),ph=LAT*R;
+  const noon=12+TZ-LNG/15-eqt;
+  const T=a=>Math.acos((-Math.sin(a*R)-Math.sin(dec)*Math.sin(ph))/(Math.cos(dec)*Math.cos(ph)))/R/15;
+  const aa=Math.atan(1/(1+Math.tan(Math.abs(ph-dec))));
+  const asr=noon+Math.acos((Math.sin(aa)-Math.sin(dec)*Math.sin(ph))/(Math.cos(dec)*Math.cos(ph)))/15;
+  const mg=noon+T(.833);
+  return [["الفجر",noon-T(18.5)],["الشروق",noon-T(.833)],["الظهر",noon+.02],["العصر",asr],["المغرب",mg],["العشاء",mg+1.5]];
+}
+const fmt=h=>{h=(h+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M==60){H++;M=0}H%=24;const p=H>=12?"م":"ص";return `${H%12||12}:${String(M).padStart(2,"0")} ${p}`};
+function now(){const n=new Date(Date.now()+TZ*36e5);return {y:n.getUTCFullYear(),m:n.getUTCMonth(),d:n.getUTCDate(),h:n.getUTCHours()+n.getUTCMinutes()/60+n.getUTCSeconds()/3600}}
+function nextPrayer(){
+  const n=now(),p=prayer(n.y,n.m,n.d).filter(x=>x[0]!="الشروق");
+  for(const x of p) if(x[1]>n.h) return {name:x[0],at:x[1],left:x[1]-n.h};
+  const t=prayer(n.y,n.m,n.d+1)[0];return {name:t[0],at:t[1],left:t[1]+24-n.h};
+}
+const cd=s=>{s=Math.max(0,Math.floor(s*3600));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return [h,m,c].map(v=>String(v).padStart(2,"0")).join(":")};
+let timer;
+
+// ===== الأقسام =====
+const TILES=[
+ ["prayer","مواعيد الصلاة","بتوقيت مكة"],
+ ["flights","حجز طيران","ابحث وقارن"],
+ ["hotels","فنادق","قريبة من الحرم"],
+ ["food","مطاعم وكافيهات","حسب النوع"],
+ ["transport","مواصلات","قطار وباص وتاكسي"],
+ ["places","أماكن وخروجات","زيارات ومعالم"],
+ ["guide","دليل العمرة","خطوة بخطوة"],
+ ["lost","أنا تايه","ابعت موقعك لأهلك"],
+ ["qibla","القبلة","بوصلة الكعبة"],
+ ["offers","عروض ومتاجر","منتجات للمعتمر"],
+ ["health","أطباء ومستشفيات","طوارئ وصيدليات","em"]
+];
+function back(t){return `<div class="top"><button class="back" onclick="location.hash=''">رجوع</button><h1>${t}</h1></div>`}
+const link=(u,t,c="btn")=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+const V={};
+V.home=()=>{
+  const n=nextPrayer();
+  return `<div class="top"><h1>مكة</h1></div>
+  <div class="hero"><small>الصلاة القادمة بتوقيت مكة</small><div class="big" id="pn">${n.name}</div><div class="cd" id="pc">${cd(n.left)}</div><small id="pt">${fmt(n.at)}</small></div>
+  <div class="grid">${TILES.map(t=>`<div class="tile ${t[3]||""}" tabindex="0" role="button" onclick="location.hash='${t[0]}'"><b>${t[1]}</b><span>${t[2]}</span></div>`).join("")}</div>
+  <div class="promo"><b>رفيق Premium:</b> تتبّع أفراد المجموعة والعيلة وتنبيهات الزحمة. قريباً.</div>`;
+};
+V.prayer=()=>{const n=now(),p=prayer(n.y,n.m,n.d),nx=nextPrayer().name;
+  return back("مواعيد الصلاة")+`<div class="times">${p.map(x=>`<div class="t ${x[0]==nx?"next":""}"><span>${x[0]}</span><em>${fmt(x[1])}</em></div>`).join("")}</div>
+  <p class="note">حساب تقريبي بطريقة أم القرى لمكة المكرمة. اعتمد على إعلان الحرم عند الفرق.</p>
+  ${link(MAP("Masjid al-Haram Makkah"),"اتجاه الحرم على الخريطة","btn line full")}`};
+V.flights=()=>back("حجز طيران")+`<div class="card"><label>من (رمز المطار، مثال CAI)</label><input id="f1" value="CAI" maxlength="3" style="direction:ltr;text-transform:uppercase">
+  <label>إلى</label><select id="f2"><option value="JED">جدة JED (الأقرب لمكة)</option><option value="MED">المدينة MED</option><option value="TIF">الطائف TIF</option></select>
+  <div class="two"><div><label>الذهاب</label><input type="date" id="f3"></div><div><label>العودة</label><input type="date" id="f4"></div></div>
+  <button class="btn gold full" style="margin-top:14px" onclick="goFlights()">ابحث عن رحلات</button></div>
+  <p class="note">النتائج بتفتح من محرك بحث رحلات. لما تضيف حساب أفلييت يتحول ده لعمولة ليك (من إعدادات AFF في الكود).</p>`;
+V.hotels=()=>back("فنادق")+`<div class="card"><label>المنطقة</label><select id="h1"><option>Abraj Al Bait Makkah</option><option>Ajyad Makkah</option><option>Al Aziziyah Makkah</option><option>Al Shawqiyah Makkah</option><option>Makkah</option></select>
+  <div class="two"><div><label>الوصول</label><input type="date" id="h2"></div><div><label>المغادرة</label><input type="date" id="h3"></div></div>
+  <label>عدد الضيوف</label><select id="h4"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select>
+  <button class="btn gold full" style="margin-top:14px" onclick="goHotels()">ابحث عن فنادق</button></div>
+  <p class="note">نصيحة: كل ما الفندق أقرب لأبراج البيت وأجياد، سعره أعلى ووقت المشي أقل.</p>`;
+V.food=()=>{const c=["مطاعم مصرية","مطاعم هندية وباكستانية","مأكولات بحرية","مشويات","وجبات سريعة","كافيهات","مخابز","حلويات"];
+  return back("مطاعم وكافيهات")+`<div class="row" style="margin-bottom:12px">${c.map(x=>`<a class="chip" target="_blank" rel="noopener" href="${MAP(x+" near Masjid al-Haram Makkah")}">${x}</a>`).join("")}</div>
+  ${link(MAP("restaurants near me"),"أقرب مطعم ليا الآن","btn gold full")}`};
+V.transport=()=>{const T=[["قطار الحرمين السريع","مكة وجدة والمدينة. الأسرع بين المدن.","Haramain high speed railway Makkah station"],["باصات مكة","خطوط بين الأحياء والحرم.","Makkah bus stop near me"],["تاكسي وتطبيقات","أوبر وكريم متاحين. اتفق على السعر قبل الركوب.","taxi near me Makkah"],["تأجير سيارات","للتنقل بين مكة وجدة والمدينة.","car rental Makkah"],["نقل المطار","مطار جدة لمكة حوالي ساعة ونص بالسيارة.","King Abdulaziz International Airport Jeddah"]];
+  return back("مواصلات")+T.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p>${link(MAP(x[2]),"على الخريطة","btn line")}</div>`).join("")};
+V.places=()=>{const P=[["المسجد الحرام","Masjid al-Haram"],["جبل النور وغار حراء","Hira Cave Makkah"],["جبل ثور","Thawr Cave Makkah"],["مسجد التنعيم","Masjid Aisha Taneem"],["عرفات","Mount Arafat"],["منى","Mina Makkah"],["مزدلفة","Muzdalifah"],["مكة مول","Makkah Mall"]];
+  return back("أماكن وخروجات")+P.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${x[0]}</b>${link(MAP(x[1]),"الموقع","btn line")}</div>`).join("")};
+V.guide=()=>{const S=[["١. الإحرام","اغتسل والبس ملابس الإحرام ونوِ العمرة من الميقات، ثم لبِّ."],["٢. الطواف","سبعة أشواط حول الكعبة تبدأ وتنتهي عند الحجر الأسود."],["٣. ركعتان","صلِّ ركعتين خلف مقام إبراهيم إن تيسر، ثم اشرب من ماء زمزم."],["٤. السعي","سبعة أشواط بين الصفا والمروة، تبدأ بالصفا وتنتهي بالمروة."],["٥. التحلل","احلق شعرك أو قصّره. وبكده تمت العمرة."]];
+  return back("دليل العمرة")+S.map(s=>`<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join("")+`<p class="note">للفتوى في حالتك اسأل أهل العلم.</p>`};
+V.health=()=>{const H=[["مستشفى النور التخصصي","Al Noor Specialist Hospital Makkah"],["مدينة الملك عبدالله الطبية","King Abdullah Medical City Makkah"],["مستشفى أجياد للطوارئ","Ajyad Emergency Hospital Makkah"],["مستشفى حراء العام","Hera General Hospital Makkah"],["مستشفى الملك فيصل","King Faisal Hospital Makkah"]];
+  return back("أطباء ومستشفيات")+`<div class="sos"><a href="tel:997"><b>997</b>الهلال الأحمر</a><a href="tel:911"><b>911</b>الطوارئ</a><a href="tel:937"><b>937</b>الصحة</a></div>
+  <div class="row" style="margin-bottom:12px">${[["صيدلية 24 ساعة","24 hour pharmacy near me"],["عيادة قريبة","clinic near me"],["طبيب أسنان","dentist near me"],["طوارئ قريبة","emergency hospital near me"]].map(x=>`<a class="chip" target="_blank" rel="noopener" href="${MAP(x[1])}">${x[0]}</a>`).join("")}</div>
+  ${H.map(h=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${h[0]}</b>${link(MAP(h[1]),"الموقع","btn line")}</div>`).join("")}
+  <p class="note">في الحالات الخطيرة اتصل بالإسعاف فوراً. المعلومات للإرشاد فقط.</p>`};
+
+V.lost=()=>{let s={};try{s=JSON.parse(localStorage.getItem("lost")||"{}")}catch(e){}
+  const q=v=>(v||"").replace(/"/g,"&quot;");
+  return back("أنا تايه")+`<div class="card"><p>اكتب بياناتك مرة واحدة. وفي أي وقت اضغط الزر وموقعك يتبعت لقريبك.</p><label>اسمك</label><input id="l1" value="${q(s.n)}"><label>اسم الفندق أو السكن</label><input id="l2" value="${q(s.h)}"><label>رقم قريبك بكود الدولة (مثال 201012345678)</label><input id="l3" inputmode="tel" style="direction:ltr" value="${q(s.p)}"><button class="btn gold full" style="margin-top:14px" onclick="sendLoc()">ابعت موقعي على واتساب</button></div><p class="note" id="ls">لو ملقيتش حد، اسأل أقرب رجل أمن أو متطوع. أرقام الطوارئ في قسم أطباء ومستشفيات.</p>`};
+function sendLoc(){
+  const n=$("#l1").value,h=$("#l2").value,p=$("#l3").value.replace(/\D/g,"");
+  try{localStorage.setItem("lost",JSON.stringify({n:n,h:h,p:p}))}catch(e){}
+  if(!navigator.geolocation){$("#ls").textContent="المتصفح لا يدعم تحديد الموقع.";return}
+  $("#ls").textContent="بنحدد موقعك...";
+  navigator.geolocation.getCurrentPosition(g=>{
+    const m=`أنا ${n||""} محتاج مساعدة. ده موقعي: https://www.google.com/maps?q=${g.coords.latitude},${g.coords.longitude}${h?" . سكني: "+h:""}`;
+    window.open("https://wa.me/"+p+"?text="+encodeURIComponent(m),"_blank","noopener");
+    $("#ls").textContent="تم فتح واتساب. اضغط إرسال.";
+  },()=>{$("#ls").textContent="مقدرناش نحدد موقعك. فعّل الموقع من إعدادات الموبايل وجرّب تاني."},{enableHighAccuracy:true,timeout:15000});
+}
+V.qibla=()=>back("القبلة")+`<div class="card" style="text-align:center"><div id="qa" style="font-size:80px;line-height:1.2;transition:transform .2s">⬆</div><h3 id="qt">اضغط لتحديد اتجاه القبلة</h3><p id="qs">لازم تسمح بالموقع والبوصلة، وتبعد عن المعادن والمغناطيس.</p><button class="btn gold full" onclick="startQibla()">حدد القبلة</button></div>`;
+let qb=0;
+function startQibla(){
+  if(!navigator.geolocation){$("#qs").textContent="المتصفح لا يدعم تحديد الموقع.";return}
+  navigator.geolocation.getCurrentPosition(p=>{
+    const a=p.coords.latitude*R,b=LAT*R,dl=(LNG-p.coords.longitude)*R;
+    qb=(Math.atan2(Math.sin(dl)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl))/R+360)%360;
+    $("#qt").textContent="القبلة "+Math.round(qb)+"° من الشمال";
+    const go=()=>addEventListener("deviceorientationabsolute",o,true),on=()=>addEventListener("deviceorientation",o,true);
+    const o=e=>{const h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha!=null?(360-e.alpha)%360:null);if(h==null)return;const el=$("#qa");if(el){el.style.transform="rotate("+(qb-h)+"deg)";$("#qs").textContent=Math.abs(((qb-h+540)%360)-180)<5?"أنت في اتجاه القبلة":"لف الموبايل لحد ما السهم يبقى لفوق"}};
+    const D=window.DeviceOrientationEvent;
+    if(D&&D.requestPermission)D.requestPermission().then(s=>{if(s==="granted")on()});else{go();on()}
+    const el=$("#qa");if(el)el.style.transform="rotate("+qb+"deg)";
+  },()=>{$("#qs").textContent="ماقدرناش نحدد موقعك. فعّل الموقع وجرّب تاني."},{enableHighAccuracy:true,timeout:15000});
+}
+V.offers=()=>{const P=[["ملابس إحرام","ihram clothes"],["سجادة صلاة محمولة","travel prayer mat"],["مصحف جيب","pocket quran"],["شاحن متنقل","power bank"],["شريحة إنترنت للسعودية","Saudi eSIM tourist"],["حقيبة ظهر خفيفة","lightweight travel backpack"],["حذاء مريح للمشي","comfortable walking shoes"],["مظلة شمسية","sun umbrella"]];
+  return back("عروض ومتاجر")+`<div class="grid">${P.map(x=>`<a class="tile" target="_blank" rel="noopener" href="https://www.amazon.sa/s?k=${encodeURIComponent(x[1])}${AFF.shop}"><b>${x[0]}</b><span>شوف العروض</span></a>`).join("")}</div>
+  <div class="promo"><b>مساحة إعلانية:</b> عندك متجر أو شركة عمرة؟ اعرض منتجك هنا لملايين المعتمرين.</div>`};
+
+// ===== البحث والحجز =====
+function goFlights(){const a=$("#f1").value.toUpperCase()||"CAI",b=$("#f2").value,d=$("#f3").value,r=$("#f4").value;
+  const q=`Flights from ${a} to ${b}${d?" on "+d:""}${r?" through "+r:""}`;
+  window.open("https://www.google.com/travel/flights?q="+encodeURIComponent(q)+AFF.flights,"_blank","noopener")}
+function goHotels(){const u=`https://www.booking.com/searchresults.html?ss=${encodeURIComponent($("#h1").value)}&checkin=${$("#h2").value}&checkout=${$("#h3").value}&group_adults=${$("#h4").value}${AFF.booking}`;
+  window.open(u,"_blank","noopener")}
+
+// ===== التوجيه =====
+function render(){
+  clearInterval(timer);
+  let k="home";try{k=location.hash.slice(1)||"home"}catch(e){}
+  if(!V[k])k="home";
+  app.innerHTML=V[k]();window.scrollTo(0,0);
+  if(k=="home"||k=="prayer")timer=setInterval(()=>{const n=nextPrayer(),e=$("#pc");if(e){e.textContent=cd(n.left);$("#pn").textContent=n.name;$("#pt").textContent=fmt(n.at)}},1000);
+}
+addEventListener("hashchange",render);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("tile"))e.target.click()});
+render();
+</script>
+</body>
+</html>
