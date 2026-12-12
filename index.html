@@ -54,6 +54,14 @@ details p{margin:8px 0 0;color:var(--mute);font-size:14px}
 .promo{border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
 .promo b{color:var(--gold-ink)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(150deg,#17171a 0%,#2a2214 100%);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);padding:24px 20px}
+.sec{font-size:14px;font-weight:700;color:var(--gold-ink);margin:22px 4px 8px}
+.tile{gap:6px;min-height:104px;border-inline-start:4px solid var(--gold)}
+.tile.em{border-inline-start-color:var(--red)}
+.ic{font-style:normal;font-size:28px;line-height:1}
+.hj{font-size:13px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;font-size:16px;color:var(--ink)}
+.chk input{width:auto}
 </style>
 </head>
 <body>
@@ -77,7 +85,7 @@ function prayer(y,m,d){
   const noon=12+TZ-LNG/15-eqt;
   const T=a=>Math.acos((-Math.sin(a*R)-Math.sin(dec)*Math.sin(ph))/(Math.cos(dec)*Math.cos(ph)))/R/15;
   const aa=Math.atan(1/(1+Math.tan(Math.abs(ph-dec))));
-  const asr=noon+Math.acos((Math.sin(aa)-Math.sin(dec)*Math.sin(ph))/(Math.cos(dec)*Math.cos(ph)))/15;
+  const asr=noon+Math.acos((Math.sin(aa)-Math.sin(dec)*Math.sin(ph))/(Math.cos(dec)*Math.cos(ph)))/R/15;
   const mg=noon+T(.833);
   return [["الفجر",noon-T(18.5)],["الشروق",noon-T(.833)],["الظهر",noon+.02],["العصر",asr],["المغرب",mg],["العشاء",mg+1.5]];
 }
@@ -92,30 +100,21 @@ const cd=s=>{s=Math.max(0,Math.floor(s*3600));const h=Math.floor(s/3600),m=Math.
 let timer;
 
 // ===== الأقسام =====
-const TILES=[
- ["prayer","مواعيد الصلاة","بتوقيت مكة"],
- ["flights","حجز طيران","ابحث وقارن"],
- ["hotels","فنادق","قريبة من الحرم"],
- ["food","مطاعم وكافيهات","حسب النوع"],
- ["transport","مواصلات","قطار وباص وتاكسي"],
- ["places","أماكن وخروجات","زيارات ومعالم"],
- ["guide","دليل العمرة","خطوة بخطوة"],
- ["lost","أنا تايه","ابعت موقعك لأهلك"],
- ["qibla","القبلة","بوصلة الكعبة"],
- ["offers","عروض ومتاجر","منتجات للمعتمر"],
- ["health","أطباء ومستشفيات","طوارئ وصيدليات","em"]
-];
+const TI={prayer:["مواعيد الصلاة","بتوقيت مكة","🕌"],qibla:["القبلة","بوصلة الكعبة","🧭"],tasbeeh:["التسبيح","عدّاد ذكي","📿"],dua:["أدعية","للعمرة والحج","🤲"],guide:["دليل العمرة","خطوة بخطوة","🕋"],hajj:["دليل الحج","أيام وأركان","⛰️"],flights:["حجز طيران","ابحث وقارن","✈️"],hotels:["فنادق","قريبة من الحرم","🏨"],transport:["مواصلات","قطار وباص وتاكسي","🚆"],places:["أماكن وخروجات","زيارات ومعالم","📍"],food:["مطاعم وكافيهات","حسب النوع","🍽️"],health:["أطباء ومستشفيات","طوارئ وصيدليات","🏥"],lost:["أنا تايه","ابعت موقعك لأهلك","🆘"],offers:["عروض ومتاجر","منتجات للمعتمر","🛍️"],packing:["قايمة الحاجات","قبل السفر","🧳"],money:["محوّل الريال","احسب مصاريفك","💱"]};
+const GR=[["العبادة",["prayer","qibla","tasbeeh","dua","guide","hajj"]],["سفر وحجز",["flights","hotels","transport","places"]],["خدمات",["food","health","lost","offers","packing","money"]]];
 function back(t){return `<div class="top"><button class="back" onclick="location.hash=''">رجوع</button><h1>${t}</h1></div>`}
 const link=(u,t,c="btn")=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 const V={};
 V.home=()=>{
-  const n=nextPrayer();
-  return `<div class="top"><h1>مكة</h1></div>
+  const n=nextPrayer();let hj="";try{hj=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
+  return `<div class="top"><h1>مكة</h1><span class="hj">${hj}</span><button class="back" style="margin-inline-start:auto" onclick="theme()" aria-label="تغيير المظهر">🌓</button></div>
   <div class="hero"><small>الصلاة القادمة بتوقيت مكة</small><div class="big" id="pn">${n.name}</div><div class="cd" id="pc">${cd(n.left)}</div><small id="pt">${fmt(n.at)}</small></div>
-  <div class="grid">${TILES.map(t=>`<div class="tile ${t[3]||""}" tabindex="0" role="button" onclick="location.hash='${t[0]}'"><b>${t[1]}</b><span>${t[2]}</span></div>`).join("")}</div>
+  ${GR.map(g=>`<h2 class="sec">${g[0]}</h2><div class="grid">${g[1].map(k=>{const t=TI[k];return `<div class="tile ${k=="health"?"em":""}" tabindex="0" role="button" onclick="location.hash='${k}'"><i class="ic">${t[2]}</i><b>${t[0]}</b><span>${t[1]}</span></div>`}).join("")}</div>`).join("")}
   <div class="promo"><b>رفيق Premium:</b> تتبّع أفراد المجموعة والعيلة وتنبيهات الزحمة. قريباً.</div>`;
 };
+function theme(){const r=document.documentElement,n=r.dataset.theme=="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("th",n)}catch(e){}}
+try{const th=localStorage.getItem("th");if(th)document.documentElement.dataset.theme=th}catch(e){}
 V.prayer=()=>{const n=now(),p=prayer(n.y,n.m,n.d),nx=nextPrayer().name;
   return back("مواعيد الصلاة")+`<div class="times">${p.map(x=>`<div class="t ${x[0]==nx?"next":""}"><span>${x[0]}</span><em>${fmt(x[1])}</em></div>`).join("")}</div>
   <p class="note">حساب تقريبي بطريقة أم القرى لمكة المكرمة. اعتمد على إعلان الحرم عند الفرق.</p>
@@ -177,6 +176,20 @@ function startQibla(){
 V.offers=()=>{const P=[["ملابس إحرام","ihram clothes"],["سجادة صلاة محمولة","travel prayer mat"],["مصحف جيب","pocket quran"],["شاحن متنقل","power bank"],["شريحة إنترنت للسعودية","Saudi eSIM tourist"],["حقيبة ظهر خفيفة","lightweight travel backpack"],["حذاء مريح للمشي","comfortable walking shoes"],["مظلة شمسية","sun umbrella"]];
   return back("عروض ومتاجر")+`<div class="grid">${P.map(x=>`<a class="tile" target="_blank" rel="noopener" href="https://www.amazon.sa/s?k=${encodeURIComponent(x[1])}${AFF.shop}"><b>${x[0]}</b><span>شوف العروض</span></a>`).join("")}</div>
   <div class="promo"><b>مساحة إعلانية:</b> عندك متجر أو شركة عمرة؟ اعرض منتجك هنا لملايين المعتمرين.</div>`};
+
+let tc=0,tt=33;try{tc=+localStorage.getItem("tc")||0}catch(e){}
+V.tasbeeh=()=>back("التسبيح")+`<div class="card" style="text-align:center"><div id="tn" class="cd" style="text-align:center;font-size:72px">${tc}</div><button class="btn gold full" style="padding:36px;font-size:22px;margin-top:10px" onclick="tap()">سبّح</button><div class="row" style="margin-top:12px;justify-content:center"><button class="chip" onclick="tt=33">33</button><button class="chip" onclick="tt=99">99</button><button class="chip" onclick="tt=100">100</button><button class="chip" onclick="tc=0;tap(0)">تصفير</button></div><p id="tm" class="note"></p></div>`;
+function tap(d=1){tc+=d;try{localStorage.setItem("tc",tc)}catch(e){}$("#tn").textContent=tc;if(d&&navigator.vibrate)navigator.vibrate(tc%tt==0?[80,60,80]:15);$("#tm").textContent=tc&&tc%tt==0?"أتممت "+tt:""}
+V.dua=()=>{const D=[["التلبية","لبَّيك اللهمَّ لبَّيك، لبَّيك لا شريك لك لبَّيك، إنَّ الحمد والنعمة لك والملك، لا شريك لك."],["دخول المسجد","اللهم افتح لي أبواب رحمتك."],["الخروج من المسجد","اللهم إني أسألك من فضلك."],["بين الركن اليماني والحجر الأسود","ربَّنا آتِنا في الدنيا حسنةً وفي الآخرة حسنةً وقِنا عذاب النار."],["يوم عرفة","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."]];
+  return back("أدعية")+D.map(s=>`<details><summary>${s[0]}</summary><p style="font-size:18px;color:var(--ink)">${s[1]}</p></details>`).join("")};
+V.hajj=()=>{const S=[["٨ ذي الحجة (التروية)","الإحرام بالحج والتوجه إلى منى والمبيت بها."],["٩ ذي الحجة (عرفة)","الوقوف بعرفة وهو أهم أركان الحج، ثم الانصراف إلى مزدلفة بعد الغروب."],["ليلة العاشر (مزدلفة)","صلاة المغرب والعشاء جمعاً والمبيت بمزدلفة."],["١٠ ذي الحجة (العيد)","رمي جمرة العقبة، ثم الذبح، ثم الحلق أو التقصير، ثم طواف الإفاضة والسعي."],["١١ – ١٣ ذي الحجة (التشريق)","رمي الجمرات الثلاث كل يوم والمبيت بمنى، ثم طواف الوداع قبل السفر."]];
+  return back("دليل الحج")+S.map(s=>`<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join("")+`<p class="note">للفتوى في حالتك اسأل أهل العلم.</p>`};
+const PK=["جواز السفر","تصريح نسك أو التأشيرة","تذاكر الطيران وحجز الفندق","ملابس الإحرام","أدويتك الشخصية","شاحن وباور بنك","حذاء مريح وشبشب","مظلة وزجاجة مياه","ريال نقدي","أرقام الطوارئ وصورة الجواز"];
+V.packing=()=>{let s={};try{s=JSON.parse(localStorage.getItem("pk")||"{}")}catch(e){}
+  return back("قايمة الحاجات")+PK.map((x,i)=>`<label class="chk"><input type="checkbox" ${s[i]?"checked":""} onchange="pk(${i},this.checked)"> ${x}</label>`).join("")};
+function pk(i,v){let s={};try{s=JSON.parse(localStorage.getItem("pk")||"{}")}catch(e){}s[i]=v;try{localStorage.setItem("pk",JSON.stringify(s))}catch(e){}}
+V.money=()=>back("محوّل الريال")+`<div class="card"><label>المبلغ بالريال السعودي</label><input id="m1" type="number" inputmode="decimal" oninput="cv()"><label>سعر الريال بعملتك (اكتب السعر الحالي)</label><input id="m2" type="number" inputmode="decimal" oninput="cv()"><h3 id="m3" style="margin-top:14px"></h3>${link("https://www.google.com/search?q=SAR+exchange+rate","شوف السعر الحالي","btn line")}</div>`;
+function cv(){const a=+$("#m1").value,b=+$("#m2").value;$("#m3").textContent=a&&b?(a*b).toLocaleString("ar-EG")+" بعملتك":""}
 
 // ===== البحث والحجز =====
 function goFlights(){const a=$("#f1").value.toUpperCase()||"CAI",b=$("#f2").value,d=$("#f3").value,r=$("#f4").value;
