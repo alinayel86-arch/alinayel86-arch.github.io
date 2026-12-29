@@ -61,7 +61,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .ic{font-style:normal;font-size:28px;line-height:1}
 .hj{font-size:13px;color:var(--mute)}
 .chk{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;font-size:16px;color:var(--ink)}
-.chk input{width:auto}
+.chk input{width:auto}:root{--bg:#f6f3f8;--surface:#fff;--ink:#24132e;--mute:#6b5c74;--line:#e2d8e8;--gold:#c9a44c;--gold-ink:#6a2383;--hero:#5b1a73}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#130b17;--surface:#1f1326;--ink:#f1eaf4;--mute:#a99bb0;--line:#3d2a48;--gold:#d8b863;--gold-ink:#d9a6ee}}
+:root[data-theme="dark"]{--bg:#130b17;--surface:#1f1326;--ink:#f1eaf4;--mute:#a99bb0;--line:#3d2a48;--gold:#d8b863;--gold-ink:#d9a6ee}
+.hero{background:#5b1a73;border:0;border-bottom:5px solid var(--gold);border-radius:120px 120px 16px 16px;text-align:center}
+.hero .cd{text-align:center}
+.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border-inline-start:1px solid var(--line);align-items:center;justify-content:center;text-align:center;padding:10px 4px}
+.tile b{font-size:13.5px}.tile span{display:none}
+.btn{background:#6a2383;color:#fff}.btn.gold{background:var(--gold);color:#24132e}.btn.line{color:var(--ink)}
 </style>
 </head>
 <body>
